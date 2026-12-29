@@ -415,7 +415,7 @@ func _process(dt: float) -> void:
 		var u := Vector3(l._along.x, 0, l._along.y)
 		var v := Vector3(l._out.x, 0, l._out.y)
 		rig.global_transform = Transform3D()
-		rig.cam.look_at_from_position(l.berth + u * (34.0 + 6.0 * sin(_title_turn)) + v * (7.0 + 4.0 * cos(_title_turn * 0.7)) + Vector3(0, 3.0, 0), l.berth - u * 60.0 + v * 16.0 + Vector3(0, 6.5, 0))
+		rig.cam.look_at_from_position(l.berth + u * (34.0 + 6.0 * sin(_title_turn)) + v * (7.0 + 4.0 * cos(_title_turn * 0.7)) + Vector3(0, 3.0, 0), l.berth - u * 60.0 - v * 26.0 + Vector3(0, 6.5, 0))
 		_ambience(rig.cam.global_position, 0.0)
 		return
 	if not boat or mode == Mode.LOADING:

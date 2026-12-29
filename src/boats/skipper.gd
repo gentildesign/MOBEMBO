@@ -123,6 +123,9 @@ func _decide() -> void:
 ## Rules of the road: meet port to port, give way to starboard, overtake wide.
 func _avoid(p: Vector2, dir: Vector2, cruise: float) -> Vector2:
 	var v := Vector2(boat.linear_velocity.x, boat.linear_velocity.z)
+	# Racing, nobody gives way: they only keep their hulls apart
+	var racing := job == Job.RACE and boat.spec.pushes == ""
+	var pace := _speed
 	var starboard := Vector2(-dir.y, dir.x)
 	for o: Boat in boat.get_tree().get_nodes_in_group("boats"):
 		if o == boat:
@@ -135,7 +138,7 @@ func _avoid(p: Vector2, dir: Vector2, cruise: float) -> Vector2:
 		var rel := ov - v
 		var t := clampf(-d.dot(rel) / maxf(rel.length_squared(), 0.05), 0.0, 14.0)
 		var closest := (d + rel * t).length()
-		var room := (boat.spec.length + o.spec.length + o.spec.pushed_length) * 0.6 + 7.0
+		var room := (boat.spec.length + o.spec.length + o.spec.pushed_length) * (0.3 if racing else 0.6) + (1.5 if racing else 7.0)
 		if closest > room or d.dot(dir) < -4.0:
 			continue
 		var urgent := clampf(1.0 - t / 14.0, 0.15, 1.0)
@@ -151,6 +154,8 @@ func _avoid(p: Vector2, dir: Vector2, cruise: float) -> Vector2:
 				_speed *= 0.45
 		elif t < 2.5:
 			_speed *= 0.4
+	if racing:
+		_speed = pace
 	return dir
 
 func _shoals(p: Vector2, dir: Vector2) -> Vector2:

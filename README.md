@@ -9,7 +9,7 @@ La carte couvre 8 × 6 km du Pool Malebo. Les rives, les îles, les routes et 34
 1. Compilez ou récupérez ML Engine 4.8.
 2. Au gestionnaire de projets, choisissez **Importer**, puis le fichier `project.godot` de ce dossier.
 3. Au premier lancement, l'importation des textures et des modèles prend une à deux minutes.
-4. Ouvrez `world.tscn` : la ville, l'eau, le ciel et les débarcadères s'affichent dans l'éditeur.
+4. Ouvrez `world.tscn` : la ville, l'eau, le ciel et les débarcadères s'affichent dans l'éditeur. Sélectionnez un débarcadère et appuyez sur **F** dans la vue 3D pour vous y rendre.
 5. **F5** lance le jeu.
 
 | Pour changer | Où |

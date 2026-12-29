@@ -3,9 +3,10 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://dgolc5rxl6lu1"
-path="res://.godot/imported/piroguier_eye.jpg-08ca0a5916415ff77b087d2f37e0d006.ctex"
+path.s3tc="res://.godot/imported/piroguier_eye.jpg-08ca0a5916415ff77b087d2f37e0d006.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "f17e3333dcf71b640da541b9bb1e0086"
@@ -14,11 +15,11 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/people/piroguier_eye.jpg"
-dest_files=["res://.godot/imported/piroguier_eye.jpg-08ca0a5916415ff77b087d2f37e0d006.ctex"]
+dest_files=["res://.godot/imported/piroguier_eye.jpg-08ca0a5916415ff77b087d2f37e0d006.s3tc.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/high_quality_mode=0
 compress/lossy_quality=0.7
@@ -43,4 +44,4 @@ process/normal_map_invert_y=false
 process/hdr_as_srgb=false
 process/hdr_clamp_exposure=false
 process/size_limit=0
-detect_3d/compress_to=1
+detect_3d/compress_to=0
