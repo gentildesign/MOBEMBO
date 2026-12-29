@@ -30,6 +30,7 @@ var deck := 0.7
 var waiters: Array[Person] = []
 
 var _place: Node3D
+var _look := 0.0
 var _r := RandomNumberGenerator.new()
 var _s := Vector2.ZERO
 var _out := Vector2.ZERO
@@ -39,6 +40,25 @@ var _reach := 10.0
 func _ready() -> void:
 	add_to_group("landings")
 	build()
+
+var _claims := {}
+
+## A free berth for a boat of the traffic, kept until it leaves. INF when the landing is full.
+func claim(b: Boat) -> Vector3:
+	for i in ai_berths.size():
+		if not _claims.has(i) or not is_instance_valid(_claims[i]):
+			_claims[i] = b
+			return ai_berths[i]
+	return Vector3.INF
+
+func leave(b: Boat) -> void:
+	for i: int in _claims.keys():
+		if _claims[i] == b:
+			_claims.erase(i)
+
+## Where a boat of this width lies against the quay.
+func berth_for(spec: BoatSpec) -> Vector3:
+	return berth + Vector3(_out.x, 0, _out.y) * (spec.beam * 0.5 + 0.55 - 1.9)
 
 func _put(n: Node3D, u: float, v: float, y := NAN, turn := 0.0) -> Node3D:
 	## u: metres along the bank, v: metres towards the river (negative inland)
@@ -57,6 +77,16 @@ func _solid(u: float, v: float, y: float, size: Vector3) -> void:
 	c.shape.size = size
 	b.add_child(c)
 	_put(b, u, v, y)
+
+## Nobody moves on a quay too far away to be seen.
+func _process(dt: float) -> void:
+	_look -= dt
+	var cam := get_viewport().get_camera_3d()
+	if _look > 0.0 or not cam or Engine.is_editor_hint():
+		return
+	_look = 0.4
+	var near := cam.global_position.distance_squared_to(berth) < 280.0 * 280.0
+	_place.process_mode = Node.PROCESS_MODE_INHERIT if near else Node.PROCESS_MODE_DISABLED
 
 func build() -> void:
 	if _place:
@@ -89,10 +119,12 @@ func build() -> void:
 	var b := _s + _out * (edge + 1.9)
 	berth = Vector3(b.x, 0, b.y)
 	berth_heading = fposmod(rad_to_deg(atan2(_along.x, -_along.y)), 360.0)
-	for u: float in [half + 13.0, -half - 13.0, half + 27.0]:
-		var q := _s + _along * u + _out * (edge + 5.0)
-		if River.depth(q.x, q.y) > 1.0:
-			ai_berths.append(Vector3(q.x, 0, q.y))
+	# Berths for the others, clear of the player's
+	for v: float in [5.0, 19.0]:
+		for u: float in [half + 14.0, -half - 14.0, half + 35.0, -half - 35.0, half + 56.0]:
+			var q := _s + _along * u + _out * (edge + v)
+			if River.depth(q.x, q.y) > 1.0:
+				ai_berths.append(Vector3(q.x, 0, q.y))
 	_market()
 	_people(half, wide)
 	match kind:

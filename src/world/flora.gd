@@ -15,6 +15,7 @@ var bark := StandardMaterial3D.new()
 var _mesh := {}
 var _weed: MultiMeshInstance3D
 var _spots := PackedVector4Array()
+var _turn := 0
 
 func _ready() -> void:
 	leaf.shader = preload("res://src/world/leaves.gdshader")
@@ -118,9 +119,17 @@ func _process(dt: float) -> void:
 	if not cam:
 		return
 	var c := Vector2(cam.global_position.x, cam.global_position.z)
+	_turn += 1
+	var frame := dt
 	for i in rafts:
 		var s := _spots[i]
 		var p := Vector2(s.x, s.y)
+		# Rafts far away are moved in turn, one frame in eight
+		dt = frame
+		if p.distance_squared_to(c) > 70.0 * 70.0 and not is_inf(s.x):
+			if (_turn + i) % 8 != 0:
+				continue
+			dt = frame * 8.0
 		var fresh := is_inf(s.x)
 		if fresh or p.distance_squared_to(c) > 380.0 * 380.0:
 			# A new raft enters at the edge of sight, upstream if it can

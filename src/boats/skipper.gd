@@ -23,6 +23,7 @@ var _want := 0.0
 var _speed := 0.0
 var _stuck := 0.0
 var _home := Vector2.ZERO
+var _berth := Vector3.INF
 var _act := 0.0
 
 func _ready() -> void:
@@ -32,6 +33,14 @@ func _ready() -> void:
 	if job == Job.SHUTTLE:
 		_wait = randf_range(2, 14)
 	boat.start_engine()
+
+## Sails to the stop number n, already on the way.
+func head_for(n: int) -> void:
+	_stop = n
+	_berth = stops[n].claim(boat)
+	if _berth == Vector3.INF:
+		_berth = stops[n].berth + Vector3(0, 0, 30)
+	go(Vector2(_berth.x, _berth.z))
 
 func go(to: Vector2) -> void:
 	way = Pilotage.way(_at(), to)
@@ -43,7 +52,9 @@ func _at() -> Vector2:
 func _physics_process(dt: float) -> void:
 	var cam := get_viewport().get_camera_3d()
 	if cam:
-		boat.distant = cam.global_position.distance_squared_to(boat.global_position) > 500.0 * 500.0
+		var d := cam.global_position.distance_squared_to(boat.global_position)
+		boat.distant = d > 240.0 * 240.0
+		boat.still_life(d > 200.0 * 200.0)
 	match job:
 		Job.FISH: _fish(dt)
 		Job.SHUTTLE: _shuttle(dt)
@@ -144,6 +155,18 @@ func _avoid(p: Vector2, dir: Vector2, cruise: float) -> Vector2:
 
 func _shoals(p: Vector2, dir: Vector2) -> Vector2:
 	var need := boat.spec.draught + 0.55
+	if boat.aground or River.depth(p.x, p.y) < boat.spec.draught + 0.35:
+		# Touching: head for the deepest water around, whatever the errand
+		var best := dir
+		var most := -INF
+		for a in 16:
+			var d := Vector2.from_angle(a * TAU / 16.0)
+			var m := minf(River.depth(p.x + d.x * 8.0, p.y + d.y * 8.0), 4.0) + minf(River.depth(p.x + d.x * 20.0, p.y + d.y * 20.0), 4.0) + d.dot(dir) * 0.3
+			if m > most:
+				most = m
+				best = d
+		_speed = 0.8
+		return best
 	var look := 14.0 + boat.spec.length + absf(boat.speed_through_water()) * 4.0
 	if _depth_along(p, dir, look) > need:
 		return dir
@@ -170,11 +193,8 @@ func _done() -> void:
 	arrived.emit()
 	if job == Job.SHUTTLE and not stops.is_empty():
 		_wait = randf_range(18, 45)
-		var l := stops[_stop]
-		if l.ai_berths.size() > 0:
-			var b: Vector3 = l.ai_berths[boat.get_instance_id() % l.ai_berths.size()]
-			boat.moored_to = Vector3(b.x, 0, b.z)
-			boat.moored_heading = l.berth_heading
+		boat.moored_to = _berth
+		boat.moored_heading = stops[_stop].berth_heading
 		boat.land_all()
 
 func _shuttle(dt: float) -> void:
@@ -183,15 +203,20 @@ func _shuttle(dt: float) -> void:
 	_wait -= dt
 	if _wait > 0.0:
 		return
+	var next := (_stop + 1) % stops.size()
+	var place := stops[next].claim(boat)
+	if place == Vector3.INF:
+		_wait = 8.0
+		return
 	if boat.spec.seats > 1 and boat.passengers.is_empty():
 		for i in randi_range(1, mini(boat.spec.seats, 7)):
 			boat.board(Person.KINDS[[1, 3, 4, 5, 4, 5].pick_random()])
+	stops[_stop].leave(boat)
 	boat.moored_to = Vector3.INF
 	boat.start_engine()
-	_stop = (_stop + 1) % stops.size()
-	var l := stops[_stop]
-	var b: Vector3 = l.ai_berths[boat.get_instance_id() % l.ai_berths.size()] if not l.ai_berths.is_empty() else l.berth
-	go(Vector2(b.x, b.z))
+	_stop = next
+	_berth = place
+	go(Vector2(place.x, place.z))
 	if way.is_empty():
 		_wait = 20.0
 

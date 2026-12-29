@@ -8,8 +8,8 @@ signal said(who: String, lingala: String, french: String)
 const FILE := "user://mobembo.json"
 const RANKS: Array[String] = ["Moussaillon", "Piroguier", "Capita", "Capitaine du Pool", "Armateur", "Mokonzi ya Ebale"]
 const RECORDS := {
-	"course_pool": [["Mado Express", 171.0], ["Vieux Kasa", 183.5], ["Petit Jésus", 196.0], ["Trésor", 214.0]],
-	"course_pirogues": [["Papa Ikolo", 268.0], ["Lisasi", 285.0], ["Mwana Mboka", 310.0]]}
+	"course_pool": [["Mado Express", 243.0], ["Vieux Kasa", 256.5], ["Petit Jésus", 271.0], ["Trésor", 292.0]],
+	"course_pirogues": [["Papa Ikolo", 329.0], ["Lisasi", 344.0], ["Mwana Mboka", 367.0]]}
 
 var money := 60000
 var xp := 0

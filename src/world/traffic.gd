@@ -88,20 +88,16 @@ func _shuttle(id: String, stops: Array[Landing], i: int, along: float) -> Boat:
 	var d := total * clampf(along, 0.08, 0.92)
 	var at := w[0]
 	var dir := Vector2.UP
-	var leg := 1
 	for k in w.size() - 1:
 		var l := w[k].distance_to(w[k + 1])
 		if d <= l:
 			at = w[k].lerp(w[k + 1], d / l)
 			dir = (w[k + 1] - w[k]).normalized()
-			leg = k + 1
 			break
 		d -= l
 	var x := spawn(id, at + dir.orthogonal() * -20.0, rad_to_deg(atan2(dir.x, -dir.y)), "piroguier" if i % 2 == 0 else "sapeur")
 	var s := skipper(x, Skipper.Job.SHUTTLE, stops)
-	s.way = w
-	s.leg = leg
-	s._stop = 1
+	s.head_for(1)
 	x.throttle = 0.6
 	x.linear_velocity = Vector3(dir.x, 0, dir.y) * x.spec.top_speed() * 0.5
 	for k in randi_range(2, mini(x.spec.seats, 7)):

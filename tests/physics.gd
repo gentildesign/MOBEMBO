@@ -10,7 +10,9 @@ func _ready() -> void:
 	River.chop = 0.24
 	# Open water in the middle of the Pool, and no current: the numbers are those of the boat
 	River.flow.fill(0.0)
-	for id: String in ["pirogue", "pirogue_moteur", "peche", "canot_rapide", "baleiniere", "pousseur"]:
+	var ids: Array = OS.get_cmdline_user_args()
+	if ids.is_empty(): ids = ["pirogue", "pirogue_moteur", "peche", "canot_rapide", "baleiniere", "pousseur"]
+	for id: String in ids:
 		var b := Boat.new()
 		b.spec = load("res://data/boats/%s.tres" % id)
 		b.position = Vector3(300, 0, -300)

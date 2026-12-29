@@ -170,6 +170,8 @@ func board(kind: String) -> bool:
 	p.position = spec.seat_places[i % spec.seat_places.size()] - Vector3(0, 0.45, 0) if not spec.seat_places.is_empty() else Vector3.ZERO
 	p.rotation.y = randf_range(-0.35, 0.35)
 	add_child(p)
+	if _still:
+		p.process_mode = Node.PROCESS_MODE_DISABLED
 	passengers.append(p)
 	_weigh()
 	return true
@@ -201,6 +203,18 @@ func set_cargo(kg: float) -> void:
 
 func _weigh() -> void:
 	mass = spec.mass + cargo_kg + passengers.size() * 68.0
+
+var _still := false
+## People on a boat too far away stop moving.
+func still_life(on: bool) -> void:
+	if on == _still:
+		return
+	_still = on
+	var m := Node.PROCESS_MODE_DISABLED if on else Node.PROCESS_MODE_INHERIT
+	for p in passengers:
+		p.process_mode = m
+	if pilot:
+		pilot.process_mode = m
 
 # --- What the water needs to know ---
 
@@ -329,7 +343,7 @@ func _physics_process(dt: float) -> void:
 	if moored_to != Vector3.INF:
 		var d := moored_to - at
 		d.y = 0
-		apply_central_force((d.limit_length(3.0) * 1.1 - rel * 1.3 - flow * 0.0) * mass + right * mass * 0.55 * side)
+		apply_central_force((d.limit_length(3.0) * 1.1 - Vector3(linear_velocity.x, 0, linear_velocity.z) * 1.3) * mass + right * mass * 0.55 * side)
 		var a := wrapf(deg_to_rad(moored_heading) - deg_to_rad(heading()), -PI, PI)
 		apply_torque(Vector3.UP * (-a * 1.6 - w * 2.0) * inertia.y)
 	_leave_wash(at, v)

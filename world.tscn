@@ -5,6 +5,7 @@
 [ext_resource type="Script" path="res://src/river/water.gd" id="3"]
 [ext_resource type="Script" path="res://src/world/city.gd" id="4"]
 [ext_resource type="Script" path="res://src/world/flora.gd" id="5"]
+[ext_resource type="Script" path="res://src/world/landing.gd" id="6"]
 
 [node name="World" type="Node3D"]
 
@@ -22,3 +23,103 @@ script = ExtResource("4")
 
 [node name="Flora" type="Node3D" parent="."]
 script = ExtResource("5")
+
+[node name="Landings" type="Node3D" parent="."]
+
+[node name="Beach Ngobila" type="Node3D" parent="Landings"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1621, 0, 752)
+script = ExtResource("6")
+id = &"ngobila"
+title = "Beach Ngobila"
+city = "Kinshasa"
+kind = 0
+random_seed = 3
+waiting = 11
+stalls = 5
+porters = 4
+has_garage = true
+prices = {"mbisi": 1.12, "fufu": 1.05, "makemba": 1.1}
+
+[node name="Port fluvial" type="Node3D" parent="Landings"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1909, 0, 1062)
+script = ExtResource("6")
+id = &"sctp"
+title = "Port fluvial"
+city = "Kinshasa"
+kind = 0
+random_seed = 4
+waiting = 5
+stalls = 2
+porters = 5
+buys_fish = false
+prices = {"fufu": 0.86, "masanga": 0.88, "makala": 1.12}
+
+[node name="Embarcadère de la Gombe" type="Node3D" parent="Landings"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1554, 0, 1437)
+script = ExtResource("6")
+id = &"gombe"
+title = "Embarcadère de la Gombe"
+city = "Kinshasa"
+kind = 1
+random_seed = 5
+waiting = 8
+stalls = 3
+porters = 2
+has_garage = true
+prices = {"mbisi": 1.2, "makala": 1.18}
+
+[node name="Plage de la Funa" type="Node3D" parent="Landings"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3364, 0, 2598)
+script = ExtResource("6")
+id = &"funa"
+title = "Plage de la Funa"
+city = "Kinshasa"
+kind = 1
+random_seed = 6
+waiting = 6
+stalls = 4
+porters = 3
+prices = {"mbisi": 0.86, "masanga": 1.08}
+
+[node name="Le Beach" type="Node3D" parent="Landings"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1243, 0, -1968)
+script = ExtResource("6")
+id = &"brazza"
+title = "Le Beach"
+city = "Brazzaville"
+kind = 0
+random_seed = 7
+waiting = 9
+stalls = 4
+porters = 3
+has_garage = true
+prices = {"fufu": 1.22, "mbisi": 1.08, "masanga": 1.05}
+
+[node name="Club nautique" type="Node3D" parent="Landings"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2398, 0, -1360)
+script = ExtResource("6")
+id = &"club"
+title = "Club nautique"
+city = "Brazzaville"
+kind = 3
+random_seed = 8
+waiting = 5
+stalls = 1
+porters = 0
+has_garage = true
+buys_fish = false
+prices = {"masanga": 1.25}
+
+[node name="Île Mbamou" type="Node3D" parent="Landings"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 910, 0, -2079)
+script = ExtResource("6")
+id = &"mbamou"
+title = "Île Mbamou"
+city = "Pool Malebo"
+kind = 2
+random_seed = 9
+waiting = 5
+stalls = 1
+porters = 2
+sells_fuel = false
+prices = {"mbisi": 0.74, "makala": 0.78, "makemba": 0.8, "fufu": 1.25, "masanga": 1.3}
