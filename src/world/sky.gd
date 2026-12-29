@@ -90,6 +90,10 @@ func _ready() -> void:
 	add_child(_rain)
 	_apply()
 
+## How far shadows are drawn, in metres.
+func shadow_reach(m: float) -> void:
+	_sun.directional_shadow_max_distance = m
+
 func sun_vector() -> Vector3:
 	# Four degrees south of the equator: up in the east at six, almost overhead at noon
 	var a := (hour - 6.0) / 24.0 * TAU
@@ -106,7 +110,7 @@ func _apply() -> void:
 	var moon := up < -0.07
 	var from := s if not moon else Vector3(-s.x * 0.8, 0.62, 0.38).normalized()
 	_sun.look_at_from_position(Vector3.ZERO, -from, Vector3.UP if absf(from.y) < 0.98 else Vector3.RIGHT)
-	_sun.light_color = Color(0.62, 0.74, 1.0) if moon else Color(1.0, 0.45, 0.18).lerp(Color(1.0, 0.95, 0.87), low)
+	_sun.light_color = Color(0.62, 0.74, 1.0) if moon else Color(1.0, 0.60, 0.34).lerp(Color(1.0, 0.95, 0.87), low)
 	_sun.light_energy = (0.11 if moon else smoothstep(-0.05, 0.22, up) * 1.75) * lerpf(1.0, 0.12, storm) * lerpf(1.0, 0.72, clampf(_now[1] - 0.4, 0, 1)) * lerpf(1.0, 0.75, clampf(_now[0] - 0.45, 0, 1))
 	env.ambient_light_energy = lerpf(1.0, 1.7, night)
 	env.background_energy_multiplier = 1.0

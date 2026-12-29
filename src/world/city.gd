@@ -76,7 +76,11 @@ class Shell:
 		u.append_array([Vector2(t.position.x, t.position.y), Vector2(t.end.x, t.position.y), Vector2(t.end.x, t.end.y), Vector2(t.position.x, t.end.y)])
 		u2.append_array([size, size, size, size])
 		c.append_array([col, col, col, col])
-		i.append_array([k, k + 2, k + 1, k, k + 3, k + 2])
+		# The front of a triangle is clockwise: turn it towards its normal
+		if (d - a).cross(b - a).dot(no) >= 0.0:
+			i.append_array([k, k + 1, k + 2, k, k + 2, k + 3])
+		else:
+			i.append_array([k, k + 2, k + 1, k, k + 3, k + 2])
 	func tri(a: Vector3, b: Vector3, d: Vector3, no: Vector3, ta: Vector2, tb: Vector2, td: Vector2, size: Vector2, col: Color) -> void:
 		var k := v.size()
 		v.append_array([a, b, d])

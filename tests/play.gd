@@ -15,6 +15,7 @@ func pilot(b: Boat) -> Skipper:
 	return s
 func _ready() -> void:
 	seed(4)
+	RenderingServer.render_loop_enabled = DisplayServer.get_name() == "headless"
 	Game.restart()
 	g = load("res://main.tscn").instantiate()
 	# The town is only scenery here
@@ -282,11 +283,11 @@ func _save() -> void:
 ## Cost of each system, in ms a tick, found by switching it off.
 func _cost() -> void:
 	g._sail(true)
-	await wait(2)
+	await wait(0.5)
 	var time := func() -> float:
 		var t := Time.get_ticks_usec()
-		await wait(4)
-		return (Time.get_ticks_usec() - t) / 240000.0
+		await wait(0.5)
+		return (Time.get_ticks_usec() - t) / 30000.0
 	print("  all: %.2f" % await time.call())
 	var people := get_tree().root.find_children("*", "AnimationPlayer", true, false)
 	for p in people: p.process_mode = Node.PROCESS_MODE_DISABLED

@@ -10,6 +10,8 @@ var clock_text := ""
 var prompt := ""
 var tutorial := ""
 var waypoint := Vector2.INF
+## The left of the screen belongs to the landing's panel.
+var ashore := false
 
 var _toasts := Look.column(6)
 var _said: Label
@@ -26,7 +28,7 @@ var _clock: Label
 var _big: Label
 
 func _ready() -> void:
-	set_anchors_preset(PRESET_FULL_RECT)
+	set_anchors_and_offsets_preset(PRESET_FULL_RECT)
 	mouse_filter = MOUSE_FILTER_IGNORE
 	theme = Look.theme()
 	chart.round_ = true
@@ -44,7 +46,7 @@ func _ready() -> void:
 	v.add_child(_card_title)
 	v.add_child(_card_text)
 	_money = _shadowed(Look.label("", 28, Look.CREAM, Look.TITLE))
-	_clock = _shadowed(Look.label("", 18, Look.CREAM))
+	_clock = _shadowed(Look.label("", 19, Look.CREAM, Look.STRONG))
 	for l: Label in [_money, _clock]:
 		l.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
 		l.size = Vector2(400, 32)
@@ -73,7 +75,7 @@ func _ready() -> void:
 
 func _shadowed(l: Label) -> Label:
 	l.add_theme_color_override("font_outline_color", Color(0.02, 0.05, 0.06, 0.75))
-	l.add_theme_constant_override("outline_size", 7)
+	l.add_theme_constant_override("outline_size", 5)
 	return l
 
 func toast(text: String, tone: int) -> void:
@@ -112,8 +114,9 @@ func _process(dt: float) -> void:
 	for l: Label in [_said, _said_fr]:
 		l.modulate.a = clampf(_said_time * 2.0, 0, 1)
 	for q: Array in [[_said, w.y - 186.0], [_said_fr, w.y - 152.0], [_prompt, w.y - 96.0]]:
-		q[0].size = Vector2(w.x, 30)
-		q[0].position = Vector2(0, q[1])
+		var x := 730.0 if ashore else 0.0
+		q[0].size = Vector2(w.x - x, 30)
+		q[0].position = Vector2(x, q[1])
 	_big.size = Vector2(w.x, 150)
 	_big.position = Vector2(0, w.y * 0.24)
 	_big.text = str(ceili(missions.countdown)) if missions.countdown > 0.0 else ""
@@ -126,7 +129,7 @@ func _process(dt: float) -> void:
 
 func _contract() -> void:
 	var m := missions.active
-	_card.visible = m != null or waypoint != Vector2.INF
+	_card.visible = not ashore and (m != null or waypoint != Vector2.INF)
 	if not _card.visible:
 		return
 	var here := Vector2(boat.global_position.x, boat.global_position.z)
@@ -150,7 +153,8 @@ func _draw() -> void:
 	if not boat or not is_instance_valid(boat):
 		return
 	_gauge(Vector2(size.x - 150, size.y - 138))
-	_compass()
+	if not ashore:
+		_compass()
 	if fishing.step != Fishing.Step.NONE:
 		_fishing()
 

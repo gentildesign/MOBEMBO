@@ -32,7 +32,7 @@ static func get_material(n: String) -> Material:
 		"plank_in": m = _pbr("weathered_brown_planks", 0.6, Color(0.92, 0.82, 0.70), 0.92)
 		"paint": m = _pbr("blue_painted_planks", 0.5, Color.WHITE, 0.6)
 		"steel": m = _pbr("rusty_painted_metal", 0.25, Color(0.80, 0.82, 0.86), 0.7, 0.2)
-		"deck": m = _pbr("green_metal_rust", 0.3, Color(0.72, 0.70, 0.66), 0.8, 0.15)
+		"deck": m = _pbr("concrete_floor_worn_001", 0.35, Color(0.66, 0.60, 0.53), 0.9)
 		"corr": m = _pbr("corrugated_iron", 0.5, Color(0.55, 0.22, 0.14), 0.6, 0.2)
 		"tin": m = _pbr("rusty_corrugated_iron", 0.45, Color(1.1, 1.05, 1.0), 0.75, 0.15)
 		"gel": m = _pbr("", 1.0, Color(0.90, 0.90, 0.87), 0.22)

@@ -11,6 +11,6 @@ kind = 0
 from_id = &"gombe"
 to_id = &"brazza"
 amount = 5
-reward = 90000
+reward = 220000
 xp = 90
 minutes = 14.0

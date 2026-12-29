@@ -12,6 +12,6 @@ from_id = &"funa"
 to_id = &"ngobila"
 amount = 300
 cargo = "paniers de poisson"
-reward = 62000
+reward = 180000
 xp = 80
 minutes = 11.0

@@ -52,14 +52,14 @@ func _contract(l: Landing) -> MissionSpec:
 		m.amount = randi_range(1, maxi(1, mini(spec.seats, 12)))
 		m.title = "%d passager%s pour %s" % [m.amount, "s" if m.amount > 1 else "", to.title]
 		m.brief = ["On les attend de l'autre côté. Ils n'aiment pas être mouillés.", "Une famille avec ses paquets. Doucement sur les vagues.", "Ils sont pressés, mais ils tiennent à arriver."].pick_random()
-		m.reward = roundi((3500 + 4200 * km) * m.amount / 500.0) * 500
+		m.reward = roundi((8000 + 9000 * km) * m.amount / 500.0) * 500
 	else:
 		m.kind = MissionSpec.Kind.FREIGHT
 		m.amount = roundi(minf(spec.hold_kg * randf_range(0.35, 0.9), 6000.0) / 50.0) * 50
 		m.cargo = ["sacs de fufu", "sacs de charbon", "régimes de makemba", "sacs de ciment", "casiers de boissons"].pick_random()
 		m.title = "%d kg de fret pour %s" % [m.amount, to.title]
 		m.brief = "Des %s. Chaque choc se paie." % m.cargo
-		m.reward = roundi((4000 + (22.0 + 26.0 * km) * m.amount) / 500.0) * 500
+		m.reward = roundi((12000 + (50.0 + 70.0 * km) * minf(m.amount, 900.0 + m.amount * 0.35)) / 500.0) * 500
 	m.minutes = 2.0 + km * 60.0 / maxf(spec.top_speed_kmh * 0.5, 4.0)
 	m.xp = 15 + int(km * 12.0)
 	return m

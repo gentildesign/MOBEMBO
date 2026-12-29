@@ -31,7 +31,7 @@ float fbm(vec2 p) {
 // Thickness of the cloud over a point of the sky, 0 = none
 float cloud(vec2 p) {
 	float n = fbm(p) + (texture(noise, p * 0.23 + 0.5).r - 0.5) * 0.5;
-	return max(0.0, n - mix(0.78, 0.30, cloud_cover)) * 3.4;
+	return max(0.0, n - mix(0.78, 0.30, cloud_cover) + storm * 0.34) * 3.4;
 }
 void sky() {
 	vec3 d = EYEDIR;
@@ -49,12 +49,15 @@ void sky() {
 		if (k > 0.001) {
 			vec2 toward = (s.xz + 1e-4) / (abs(s.y) + 0.35) * 0.011;
 			// Sunlight has crossed what lies between the point and the sun; the bellies are grey
-			float path = cloud(p + toward) * 0.6 + cloud(p + toward * 2.6) * 0.5;
+			// (the reflected sky, redrawn every frame, does without the march)
+			float path = AT_CUBEMAP_PASS ? thick * 0.9 : cloud(p + toward) * 0.6 + cloud(p + toward * 2.6) * 0.5;
 			float shade = exp(-path * 1.25) * 0.78 + 0.22 * exp(-thick * 1.1);
 			float rim = pow(max(dot(e, s), 0.0), 9.0) * (1.0 - k) * 1.4;
 			vec3 lit = (tint * (1.32 * shade + rim) + vec3(0.30, 0.35, 0.42) * mix(0.95, 0.5, min(thick, 1.0))) * mix(0.012, 1.0, day);
 			lit = mix(lit, c * 0.9 + 0.02 * day, 0.15);
 			lit = mix(lit, vec3(0.20, 0.23, 0.27) * (0.45 + shade) * mix(0.03, 1.0, day), storm * 0.85);
+			// Once the sun is well down only a little moonlight is left on them
+			lit = mix(lit, vec3(0.010, 0.014, 0.022) * (0.4 + shade), smoothstep(-0.04, -0.16, sun.y));
 			lit += flash * vec3(0.8, 0.85, 1.0) * k;
 			c = mix(c, lit, k * smoothstep(0.0, 0.14, e.y) * 0.96);
 		}

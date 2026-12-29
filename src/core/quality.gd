@@ -4,9 +4,11 @@ extends RefCounted
 
 const NAMES: Array[String] = ["Léger", "Moyen", "Élevé", "Cinéma"]
 
-static func apply(tree: SceneTree, env: Environment) -> void:
+static func apply(tree: SceneTree, sky: Node3D) -> void:
 	var q: int = Game.settings.quality
 	var v := tree.root
+	var env: Environment = sky.env
+	sky.shadow_reach([90.0, 160.0, 260.0, 340.0][q])
 	v.scaling_3d_mode = Viewport.SCALING_3D_MODE_FSR2 if q in [1, 2] else Viewport.SCALING_3D_MODE_BILINEAR
 	v.scaling_3d_scale = [0.67, 0.77, 1.0, 1.0][q]
 	if q == 2:

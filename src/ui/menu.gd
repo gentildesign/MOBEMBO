@@ -20,14 +20,14 @@ var _shade := TextureRect.new()
 
 func _ready() -> void:
 	theme = Look.theme()
-	set_anchors_preset(PRESET_FULL_RECT)
+	set_anchors_and_offsets_preset(PRESET_FULL_RECT)
 	process_mode = Node.PROCESS_MODE_ALWAYS
 	var g := GradientTexture2D.new()
 	g.gradient = Gradient.new()
 	g.gradient.set_color(0, Color(0.02, 0.05, 0.06, 0.88))
 	g.gradient.set_color(1, Color(0.02, 0.05, 0.06, 0.0))
 	_shade.texture = g
-	_shade.set_anchors_preset(PRESET_LEFT_WIDE)
+	_shade.set_anchors_and_offsets_preset(PRESET_LEFT_WIDE)
 	_shade.offset_right = 1000
 	_shade.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	add_child(_shade)

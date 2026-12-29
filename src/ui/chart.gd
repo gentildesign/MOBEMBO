@@ -22,6 +22,12 @@ func _ready() -> void:
 	clip_contents = not round_
 	mouse_filter = Control.MOUSE_FILTER_IGNORE if round_ else Control.MOUSE_FILTER_STOP
 
+## Keeps the sheet over the whole screen.
+func _hold() -> void:
+	metres = clampf(metres, 1.0, maxf(1.0, minf(WORLD.x / maxf(size.x, 1.0), WORLD.y / maxf(size.y, 1.0))))
+	var room := (WORLD * 0.5 - size * 0.5 * metres).max(Vector2.ZERO)
+	centre = centre.clamp(-room, room)
+
 func to_screen(p: Vector2) -> Vector2:
 	return size * 0.5 + ((p - centre) / metres).rotated(turn)
 
@@ -30,6 +36,8 @@ func to_world(s: Vector2) -> Vector2:
 
 func _process(_dt: float) -> void:
 	if is_visible_in_tree():
+		if not round_:
+			_hold()
 		queue_redraw()
 
 func _draw() -> void:
@@ -115,4 +123,4 @@ func _gui_input(e: InputEvent) -> void:
 			var at := to_world(e.position)
 			metres = clampf(metres * (0.86 if e.button_index == MOUSE_BUTTON_WHEEL_UP else 1.16), 1.0, 8.0)
 			centre += at - to_world(e.position)
-	centre = centre.clamp(-WORLD * 0.5, WORLD * 0.5)
+	_hold()

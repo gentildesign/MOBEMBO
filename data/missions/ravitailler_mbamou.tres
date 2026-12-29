@@ -12,6 +12,6 @@ from_id = &"sctp"
 to_id = &"mbamou"
 amount = 600
 cargo = "sacs de fufu"
-reward = 85000
+reward = 240000
 xp = 100
 minutes = 14.0

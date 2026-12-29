@@ -11,6 +11,6 @@ kind = 0
 from_id = &"ngobila"
 to_id = &"gombe"
 amount = 3
-reward = 45000
+reward = 120000
 xp = 70
 minutes = 12.0

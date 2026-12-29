@@ -21,7 +21,7 @@ const PAINTS := {"Bleu fleuve": Color(0.10, 0.36, 0.62), "Vermillon": Color(0.72
 
 func _ready() -> void:
 	theme = Look.theme()
-	set_anchors_preset(PRESET_FULL_RECT)
+	set_anchors_and_offsets_preset(PRESET_FULL_RECT)
 	mouse_filter = MOUSE_FILTER_IGNORE
 	var p := PanelContainer.new()
 	p.set_anchors_and_offsets_preset(PRESET_LEFT_WIDE)

@@ -47,9 +47,9 @@ func _ready() -> void:
 	_build_loading()
 	_result.hide()
 	hud.hide()
-	Quality.apply(get_tree(), sky.env)
+	Quality.apply(get_tree(), sky)
 	menu.settings_changed.connect(func() -> void:
-		Quality.apply(get_tree(), sky.env)
+		Quality.apply(get_tree(), sky)
 		if Game.has_save(): Game.write())
 	menu.sail.connect(_sail)
 	menu.explore.connect(_explore)
@@ -83,7 +83,7 @@ func _ready() -> void:
 
 func _build_loading() -> void:
 	_load.color = Look.INK
-	_load.set_anchors_preset(Control.PRESET_FULL_RECT)
+	_load.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	_load.theme = Look.theme()
 	_load.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	var t := Look.label("MOBEMBO", 96, Look.CREAM, Look.TITLE)
@@ -97,9 +97,9 @@ func _build_loading() -> void:
 	_load.add_child(_load_bar)
 
 func _build_chart() -> void:
-	_chart_box.set_anchors_preset(Control.PRESET_FULL_RECT)
+	_chart_box.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	_chart_box.theme = Look.theme()
-	_chart.set_anchors_preset(Control.PRESET_FULL_RECT)
+	_chart.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	_chart_box.add_child(_chart)
 	var h := PanelContainer.new()
 	h.position = Vector2(32, 32)
@@ -136,6 +136,8 @@ func _set_mode(m: Mode) -> void:
 	get_tree().paused = m == Mode.PAUSE or m == Mode.MAP
 	hud.visible = m == Mode.SAIL or m == Mode.ASHORE
 	ashore.visible = m == Mode.ASHORE
+	hud.ashore = m == Mode.ASHORE
+	hud.chart.visible = m != Mode.ASHORE
 	_chart_box.visible = m == Mode.MAP
 	menu.visible = m == Mode.TITLE or m == Mode.PAUSE
 	if m == Mode.SAIL:
@@ -146,6 +148,7 @@ func _set_mode(m: Mode) -> void:
 	if m == Mode.MAP:
 		_chart.boat = boat
 		_chart.target = missions.target
+		_chart.waypoint = hud.waypoint
 		_chart.centre = Vector2(boat.global_position.x, boat.global_position.z)
 		_chart.metres = 4.6
 		_route()
@@ -175,6 +178,7 @@ func _start_sky() -> void:
 	sky.day_minutes = 40.0
 
 func _sail(fresh: bool) -> void:
+	hud.waypoint = Vector2.INF
 	if fresh:
 		Game.restart()
 	_step = 0 if not Game.done.has("premier_passage") else 99
@@ -186,6 +190,7 @@ func _sail(fresh: bool) -> void:
 	Game.write()
 
 func _explore(at: String, id: String, hour: float, weather: int) -> void:
+	hud.waypoint = Vector2.INF
 	_step = 99
 	Game.boat = id
 	Game.hired.erase(id)
@@ -197,6 +202,7 @@ func _explore(at: String, id: String, hour: float, weather: int) -> void:
 	_set_mode(Mode.SAIL)
 
 func _compete(m: MissionSpec) -> void:
+	hud.waypoint = Vector2.INF
 	_step = 99
 	Game.boat = String(m.boat_id)
 	Game.hired.erase(Game.boat)
@@ -209,6 +215,8 @@ func _compete(m: MissionSpec) -> void:
 
 ## Puts the player's current boat alongside a landing.
 func _take_boat(l: Landing) -> void:
+	if fishing.boat:
+		fishing.cancel()
 	if boat:
 		_store()
 		boat.remove_from_group("boats")
@@ -301,6 +309,7 @@ func interact() -> void:
 	Game.write()
 
 func cast_off() -> void:
+	fishing.cancel()
 	boat.moored_to = Vector3.INF
 
 func _show_result(won: bool, title: String, lines: Array) -> void:
@@ -401,10 +410,12 @@ func _process(dt: float) -> void:
 	_horn -= dt
 	if mode == Mode.TITLE:
 		_title_turn += dt * 0.012
-		var c := Vector3(1560, 0, 640)
-		var a := 2.5 + sin(_title_turn) * 0.5
+		# Along the quay of Beach Ngobila, towards the setting sun
+		var l: Landing = landings["ngobila"]
+		var u := Vector3(l._along.x, 0, l._along.y)
+		var v := Vector3(l._out.x, 0, l._out.y)
 		rig.global_transform = Transform3D()
-		rig.cam.look_at_from_position(c + Vector3(cos(a) * 95.0, 6.0, sin(a) * 95.0 - 60), c + Vector3(60, 5, 90))
+		rig.cam.look_at_from_position(l.berth + u * (34.0 + 6.0 * sin(_title_turn)) + v * (7.0 + 4.0 * cos(_title_turn * 0.7)) + Vector3(0, 3.0, 0), l.berth - u * 60.0 + v * 16.0 + Vector3(0, 6.5, 0))
 		_ambience(rig.cam.global_position, 0.0)
 		return
 	if not boat or mode == Mode.LOADING:

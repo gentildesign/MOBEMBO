@@ -61,7 +61,7 @@ a = np.array(fr); a[S // 2 - 3:S // 2 + 3, 0:S - 16] = (138, 140, 74, 255); atla
 # Lower right: papyrus/reed clump (left half) and hyacinth leaf (right half)
 re = Image.new('RGBA', (S, S), (0, 0, 0, 0))
 for k in range(46):
-    x = rng.uniform(26, S / 2 - 30); h = rng.uniform(.62, .98) * S; w = rng.uniform(5, 11)
+    x = rng.uniform(26, S / 2 - 30); h = rng.uniform(.62, .98) * S * (1 - .62 * abs(x / (S / 4) - 1) ** 1.6); w = rng.uniform(5, 11)
     l = tint(leaf, (.86, .88, .52) if rng.random() < .75 else (1.25, .95, .62), rng.uniform(.6, 1.05)).resize((int(w), int(h)), Image.LANCZOS).rotate(rng.uniform(-9, 9), expand=True, resample=Image.BICUBIC)
     re.alpha_composite(l, (int(np.clip(x - l.width / 2, 0, S / 2 - l.width)), S - l.height))
 yy, xx = np.mgrid[0:S, 0:S // 2].astype(float); u, v = (xx - 128) / 108, (yy - 170) / 140

@@ -34,8 +34,29 @@ func _ready() -> void:
 	for m: MeshInstance3D in s.find_children("*", "MeshInstance3D", true, false):
 		m.visibility_range_end = 420.0
 		m.lod_bias = 0.7
+		if m.mesh:
+			for i in m.mesh.get_surface_count():
+				var c := _dye(m.mesh.surface_get_material(i), randi() % 7)
+				if c:
+					m.set_surface_override_material(i, c)
 	act(gesture)
 	_anim.seek(randf() * 3.0, true)
+
+## The same clothes in other colours, shared between all who wear them.
+static var _dyes := {}
+static func _dye(m: Material, n: int) -> Material:
+	if n == 0 or not m is BaseMaterial3D or not (m.resource_name.begins_with("cloth") or m.resource_name.begins_with("pagne")):
+		return null
+	var k := "%d:%d" % [m.get_instance_id(), n]
+	if not _dyes.has(k):
+		var s := ShaderMaterial.new()
+		s.shader = preload("res://src/people/cloth.gdshader")
+		s.set_shader_parameter("cloth", m.albedo_texture)
+		s.set_shader_parameter("tint", m.albedo_color)
+		s.set_shader_parameter("weave", m.normal_texture)
+		s.set_shader_parameter("turn", TAU * n / 7.0)
+		_dyes[k] = s
+	return _dyes[k]
 
 func act(g: String, speed := 1.0) -> void:
 	gesture = g
