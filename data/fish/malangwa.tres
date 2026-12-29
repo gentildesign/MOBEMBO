@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="FishSpec" format=3]
+
+[ext_resource type="Script" path="res://src/activities/fish_spec.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"malangwa"
+title = "Schilbe"
+lingala = "Malangwa"
+latin = "Schilbe"
+price_kg = 6000
+weight_min = 0.1
+weight_max = 0.5
+depth_min = 1.5
+depth_max = 14.0
+common = 1.6
+line = 0.1
+night = 0.2
+fight = 0.1

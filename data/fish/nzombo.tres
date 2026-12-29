@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="FishSpec" format=3]
+
+[ext_resource type="Script" path="res://src/activities/fish_spec.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"nzombo"
+title = "Dipneuste"
+lingala = "Nzombo"
+latin = "Protopterus dolloi"
+price_kg = 11000
+weight_min = 0.8
+weight_max = 6.0
+depth_min = 0.6
+depth_max = 3.0
+common = 0.3
+line = 0.6
+night = 0.5
+fight = 0.55

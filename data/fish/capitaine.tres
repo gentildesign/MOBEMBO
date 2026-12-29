@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="FishSpec" format=3]
+
+[ext_resource type="Script" path="res://src/activities/fish_spec.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"capitaine"
+title = "Capitaine"
+lingala = "Capitaine"
+latin = "Lates niloticus"
+price_kg = 15000
+weight_min = 1.5
+weight_max = 28.0
+depth_min = 4.0
+depth_max = 16.0
+common = 0.3
+line = 0.75
+night = 0.0
+fight = 0.75

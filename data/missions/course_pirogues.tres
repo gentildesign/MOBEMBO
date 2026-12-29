@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="MissionSpec" format=3]
+
+[ext_resource type="Script" path="res://src/missions/mission_spec.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"course_pirogues"
+title = "La course des pagayeurs"
+brief = "À la pagaie, sous les fenêtres de la Gombe. Le courant est de la partie."
+kind = 2
+from_id = &"gombe"
+to_id = &"gombe"
+amount = 0
+reward = 80000
+xp = 110
+minutes = 6.0
+boat_id = &"pirogue"
+rivals = 3
+buoys = PackedVector2Array(-1500, 1330, -1610, 1260, -1710, 1320, -1760, 1400, -1650, 1330, -1540, 1300, -1430, 1330)

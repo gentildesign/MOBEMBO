@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="MissionSpec" format=3]
+
+[ext_resource type="Script" path="res://src/missions/mission_spec.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"premier_passage"
+title = "Premier passage"
+brief = "Trois voyageurs attendent depuis l'aube. Conduisez-les de Beach Ngobila à l'embarcadère de la Gombe, sans les secouer."
+kind = 0
+from_id = &"ngobila"
+to_id = &"gombe"
+amount = 3
+reward = 45000
+xp = 70
+minutes = 12.0

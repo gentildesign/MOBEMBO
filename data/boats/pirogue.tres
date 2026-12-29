@@ -1,0 +1,30 @@
+[gd_resource type="Resource" script_class="BoatSpec" format=3]
+
+[ext_resource type="Script" path="res://src/boats/boat_spec.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"pirogue"
+title = "Pirogue"
+story = "Creusée dans un seul tronc. Silencieuse, étroite, chez elle partout où l'eau dépasse un avant-bras."
+mesh = "pirogue"
+length = 8.6
+beam = 0.92
+height = 0.46
+draught = 0.17
+mass = 260.0
+stern = 0.0
+fullness = 3.2
+paddled = true
+top_speed_kmh = 8.5
+thrust = 170.0
+seats = 2
+hold_kg = 160.0
+price = 0
+tank = 0.0
+thirst = 0.0
+pilot = Vector3(0, 0.42, 2.2)
+seat_places = PackedVector3Array(0, 0.42, 0.3, 0, 0.42, -1.7)
+cargo_place = Vector3(0, 0.1, -0.7)
+eye = Vector3(0, 1.15, 2.0)
+camera_back = 8.0

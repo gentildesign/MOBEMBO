@@ -1,0 +1,33 @@
+[gd_resource type="Resource" script_class="BoatSpec" format=3]
+
+[ext_resource type="Script" path="res://src/boats/boat_spec.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"pirogue_moteur"
+title = "Pirogue motorisée"
+story = "Bordée de planches, un hors-bord de 25 chevaux sur le tableau. La bonne à tout faire du Pool."
+mesh = "pirogue_moteur"
+length = 12.4
+beam = 1.75
+height = 0.8
+draught = 0.24
+mass = 780.0
+stern = 0.62
+fullness = 3.0
+top_speed_kmh = 27.0
+thrust = 1500.0
+helm_angle = 34.0
+spool = 1.5
+planing = 0.35
+tank = 40.0
+thirst = 11.0
+seats = 10
+hold_kg = 900.0
+price = 2400000
+pilot = Vector3(0, 0.56, 5.05)
+seat_places = PackedVector3Array(-0.35, 0.56, 3.6, 0.35, 0.56, 3.6, -0.4, 0.56, 2.1, 0.4, 0.56, 2.1, -0.4, 0.56, 0.6, 0.4, 0.56, 0.6, -0.4, 0.56, -0.9, 0.4, 0.56, -0.9, 0, 0.56, -2.4, 0, 0.56, -3.9)
+cargo_place = Vector3(0, 0.14, -1.6)
+eye = Vector3(0, 1.4, 4.7)
+camera_back = 12.5
+engine_pitch = 1.0

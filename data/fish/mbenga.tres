@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="FishSpec" format=3]
+
+[ext_resource type="Script" path="res://src/activities/fish_spec.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"mbenga"
+title = "Poisson-tigre goliath"
+lingala = "Mbenga"
+latin = "Hydrocynus goliath"
+price_kg = 14000
+weight_min = 3.0
+weight_max = 38.0
+depth_min = 4.5
+depth_max = 16.0
+common = 0.14
+line = 1.0
+night = -0.2
+fight = 1.0

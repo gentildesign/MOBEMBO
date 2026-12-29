@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="MissionSpec" format=3]
+
+[ext_resource type="Script" path="res://src/missions/mission_spec.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"ravitailler_mbamou"
+title = "Ravitailler l'île"
+brief = "Le campement de l'île Mbamou attend sa farine et son sel. Chargez au port, et gare aux hauts-fonds."
+kind = 1
+from_id = &"sctp"
+to_id = &"mbamou"
+amount = 600
+cargo = "sacs de fufu"
+reward = 85000
+xp = 100
+minutes = 14.0

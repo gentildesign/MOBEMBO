@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="GoodSpec" format=3]
+
+[ext_resource type="Script" path="res://src/economy/good_spec.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"makala"
+title = "Charbon de bois"
+lingala = "Makala"
+price = 30000

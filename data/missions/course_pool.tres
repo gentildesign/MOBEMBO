@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="MissionSpec" format=3]
+
+[ext_resource type="Script" path="res://src/missions/mission_spec.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"course_pool"
+title = "Grand Prix du Pool"
+brief = "Départ au Club nautique, autour des îles, en pirogue motorisée. Trois adversaires, aucune excuse."
+kind = 2
+from_id = &"club"
+to_id = &"club"
+amount = 0
+reward = 150000
+xp = 120
+minutes = 5.0
+boat_id = &"pirogue_moteur"
+rivals = 3
+buoys = PackedVector2Array(-2100, -1080, -1750, -820, -1700, -420, -2150, -380, -2700, -560, -3150, -560, -3000, -260, -2300, -80, -1600, -240, -1500, -700, -1950, -1000)

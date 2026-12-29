@@ -1,0 +1,35 @@
+[gd_resource type="Resource" script_class="BoatSpec" format=3]
+
+[ext_resource type="Script" path="res://src/boats/boat_spec.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"baleiniere"
+title = "Baleinière"
+story = "Le camion du fleuve. Dix-neuf mètres de planches, une bâche, et tout ce que la ville mange."
+mesh = "baleiniere"
+length = 19.5
+beam = 4.1
+height = 1.7
+draught = 0.52
+mass = 9200.0
+stern = 0.74
+fullness = 3.1
+top_speed_kmh = 19.0
+thrust = 9800.0
+helm_angle = 36.0
+spool = 2.8
+planing = 0.0
+tank = 220.0
+thirst = 38.0
+seats = 18
+hold_kg = 9000.0
+price = 26000000
+pilot = Vector3(0, 1.66, 8.25)
+pilot_stands = true
+seat_places = PackedVector3Array(-1, 1.4, -5.4, 0, 1.4, -5.4, 1, 1.4, -5.4, -1.2, 1.4, -3.3, 0, 1.4, -3.3, 1.2, 1.4, -3.3, -1.3, 1.4, -1.2, 0, 1.4, -1.2, 1.3, 1.4, -1.2, -1.3, 1.4, 0.9, 0, 1.4, 0.9, 1.3, 1.4, 0.9, -1.3, 1.4, 3, 0, 1.4, 3, 1.3, 1.4, 3, -1.2, 1.4, 5.1, 0, 1.4, 5.1, 1.2, 1.4, 5.1)
+cargo_place = Vector3(0, 0.46, 1.8)
+eye = Vector3(0, 3.6, 8.3)
+camera_back = 22.0
+engine_sound = "res://assets/audio/moteur_diesel.ogg"
+engine_pitch = 1.25

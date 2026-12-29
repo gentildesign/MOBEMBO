@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="FishSpec" format=3]
+
+[ext_resource type="Script" path="res://src/activities/fish_spec.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"mungusu"
+title = "Tête de serpent"
+lingala = "Mungusu"
+latin = "Parachanna obscura"
+price_kg = 9000
+weight_min = 0.3
+weight_max = 1.6
+depth_min = 0.6
+depth_max = 3.5
+common = 0.6
+line = 0.7
+night = 0.1
+fight = 0.45

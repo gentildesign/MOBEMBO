@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="FishSpec" format=3]
+
+[ext_resource type="Script" path="res://src/activities/fish_spec.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"tilapia"
+title = "Tilapia"
+lingala = "Libundu"
+latin = "Oreochromis"
+price_kg = 7000
+weight_min = 0.2
+weight_max = 1.4
+depth_min = 0.6
+depth_max = 5.0
+common = 1.3
+line = 0.25
+night = 0.0
+fight = 0.2

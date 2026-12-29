@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="MissionSpec" format=3]
+
+[ext_resource type="Script" path="res://src/missions/mission_spec.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"poisson_du_soir"
+title = "Le poisson du soir"
+brief = "Les paniers de la Funa doivent être au marché de Ngobila avant la nuit."
+kind = 1
+from_id = &"funa"
+to_id = &"ngobila"
+amount = 300
+cargo = "paniers de poisson"
+reward = 62000
+xp = 80
+minutes = 11.0

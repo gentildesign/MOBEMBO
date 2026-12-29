@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="FishSpec" format=3]
+
+[ext_resource type="Script" path="res://src/activities/fish_spec.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"ngolo"
+title = "Silure"
+lingala = "Ngolo"
+latin = "Clarias"
+price_kg = 9500
+weight_min = 0.4
+weight_max = 4.5
+depth_min = 0.6
+depth_max = 6.0
+common = 1.0
+line = 0.55
+night = 0.6
+fight = 0.4
